@@ -11,7 +11,7 @@ class CountryTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      leading: SizedBox(
+      trailing: SizedBox(
         width: 48,
         child: Image.network(
           country.flagUrl,

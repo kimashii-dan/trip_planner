@@ -11,8 +11,10 @@ import '../storage/secure_store.dart';
 import 'api_exception.dart';
 
 class ApiClient {
-  ApiClient(this._client, {required this.host, SecureStore? store})
-    : _store = store;
+  ApiClient(this._client, {required this.host, this._store});
+
+  factory ApiClient.connect({required String host, SecureStore? store}) =>
+      ApiClient(http.Client(), host: host, store: store);
 
   static const timeout = Duration(seconds: 10);
 

@@ -13,8 +13,8 @@ import 'country_repository.dart';
 class HttpCountryRepository implements CountryRepository {
   HttpCountryRepository(
     this._client, {
-    Future<Directory> Function() directory = getApplicationDocumentsDirectory,
-  }) : _directory = directory;
+    this._directory = getApplicationDocumentsDirectory,
+  });
 
   static const _base = '/countries/v5';
   static const _fields =

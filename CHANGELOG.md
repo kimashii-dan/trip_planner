@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1+2
+
+- Own adaptive launcher icon and an Android 12 splash screen in the app colour.
+- Version bumped to 1.0.1 (build 2).
+
 ## 1.0.0+1
 
 - Country catalogue from REST Countries v5, with region filter, search, a grid at 600 px and an offline cache.

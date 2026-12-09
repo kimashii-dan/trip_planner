@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:trip_planner/core/app/home_screen.dart';
 import 'package:trip_planner/core/app/routes.dart';
 import 'package:trip_planner/core/app/trip_planner_app.dart';
 import 'package:trip_planner/features/account/settings_notifier.dart';
@@ -34,6 +35,14 @@ Future<void> pumpApp(WidgetTester tester) async {
 }
 
 void main() {
+  testWidgets('home is the only route at start, with no back arrow', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    expect(find.byType(BackButton), findsNothing);
+    expect(find.byType(HomeScreen), findsOneWidget);
+  });
+
   testWidgets('the + button on My trips opens the trip form', (tester) async {
     await pumpApp(tester);
     await tester.pumpAndSettle();

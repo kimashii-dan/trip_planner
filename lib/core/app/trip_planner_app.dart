@@ -50,6 +50,7 @@ class TripPlannerApp extends StatelessWidget {
       ),
       themeMode: darkMode ? ThemeMode.dark : ThemeMode.light,
       initialRoute: initialRoute,
+      onGenerateInitialRoutes: (name) => [_route(RouteSettings(name: name))],
       onGenerateRoute: _route,
     );
   }

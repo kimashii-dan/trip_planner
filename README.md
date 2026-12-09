@@ -33,7 +33,7 @@ tool/check_layers.sh
 
 ## Tests
 
-32 tests, all offline, about 5 s: `flutter test` → `00:05 +32: All tests passed!`
+34 tests, all offline, about 7 s: `flutter test` → `00:07 +34: All tests passed!`
 
 ## Team
 
@@ -74,7 +74,7 @@ Formatted 56 files (0 changed) in 0.20 seconds.
 
 - [x] 1. `flutter analyze`: 0 issues (above).
 - [x] 2. `dart format .`: no changes (above).
-- [x] 3. `flutter test`: 32 passing, offline.
+- [x] 3. `flutter test`: 34 passing, offline.
 - [x] 4. `tool/check_layers.sh` prints nothing.
 - [x] 5. applicationId is `kz.daniyar.trips` (`android/app/build.gradle.kts`).
 - [x] 6. `version: 1.0.1+2`; the APK reports `versionName='1.0.1'` (aapt2 dump badging).

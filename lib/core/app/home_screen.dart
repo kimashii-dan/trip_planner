@@ -23,8 +23,10 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    unawaited(context.read<CatalogueNotifier>().load());
-    unawaited(context.read<TripsNotifier>().load());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      unawaited(context.read<CatalogueNotifier>().load());
+      unawaited(context.read<TripsNotifier>().load());
+    });
   }
 
   @override

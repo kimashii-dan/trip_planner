@@ -16,7 +16,7 @@ flutter run --dart-define=USE_FAKES=true
 flutter run --dart-define-from-file=env/keys.json
 
 # release
-flutter build apk --release --split-per-abi --obfuscate --split-debug-info=symbols/1.0.1 \
+flutter build apk --release --split-per-abi --obfuscate --split-debug-info=symbols/1.0.2 \
   --dart-define-from-file=env/prod.json --dart-define-from-file=env/keys.json
 
 flutter test
@@ -33,7 +33,7 @@ tool/check_layers.sh
 
 ## Tests
 
-32 tests, all offline, about 5 s: `flutter test` → `00:05 +32: All tests passed!`
+35 tests, all offline, about 7 s: `flutter test` → `00:07 +35: All tests passed!`
 
 ## Team
 
@@ -74,10 +74,10 @@ Formatted 56 files (0 changed) in 0.20 seconds.
 
 - [x] 1. `flutter analyze`: 0 issues (above).
 - [x] 2. `dart format .`: no changes (above).
-- [x] 3. `flutter test`: 32 passing, offline.
+- [x] 3. `flutter test`: 35 passing, offline.
 - [x] 4. `tool/check_layers.sh` prints nothing.
 - [x] 5. applicationId is `kz.daniyar.trips` (`android/app/build.gradle.kts`).
-- [x] 6. `version: 1.0.1+2`; the APK reports `versionName='1.0.1'` (aapt2 dump badging).
+- [x] 6. `version: 1.0.2+3`; the APK reports `versionName='1.0.2'` (aapt2 dump badging).
 - [x] 7. Signed with my own keystore; `key.properties` and `*.jks` are gitignored ([docs/signing.md](docs/signing.md)).
 - [x] 8. Built with `--release --split-per-abi --obfuscate --split-debug-info=symbols/<version>`; symbols kept per version.
 - [x] 9. `env/prod.json` is used for the release, and About shows the version, mode, `Env.name` and `Env.host`.
@@ -85,4 +85,4 @@ Formatted 56 files (0 changed) in 0.20 seconds.
 - [x] 11. Main manifest has only INTERNET and CAMERA; iOS has `NSCameraUsageDescription`.
 - [x] 12. Every package has a verdict in [docs/packages.md](docs/packages.md), and `pubspec.lock` is committed.
 - [ ] 13. Release APK installed from the file on a real phone over mobile data.
-- [ ] 14. GitHub Releases v1.0.0 and v1.0.1 with the arm64 APK attached, matching [CHANGELOG.md](CHANGELOG.md).
+- [ ] 14. GitHub Releases v1.0.0, v1.0.1 and v1.0.2 with the arm64 APK attached, matching [CHANGELOG.md](CHANGELOG.md).

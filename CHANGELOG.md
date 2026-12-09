@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.2+3
+
+- The + button on My trips, "Add to my trips" and tapping a trip open the trip form again (the route returned the wrong type).
+- The app starts with a single screen, so the home tabs no longer show a back arrow.
+- The first loads start after the first frame, so the debug console stays clean.
+- Version bumped to 1.0.2 (build 3).
+
 ## 1.0.1+2
 
 - Own adaptive launcher icon and an Android 12 splash screen in the app colour.

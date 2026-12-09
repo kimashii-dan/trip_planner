@@ -18,14 +18,19 @@ class TripPlannerApp extends StatelessWidget {
 
   Route<Object?> _route(RouteSettings settings) {
     final arguments = settings.arguments;
+    if (settings.name == Routes.tripForm) {
+      return MaterialPageRoute<Trip>(
+        settings: settings,
+        builder: (_) => TripFormScreen(
+          trip: arguments is Trip ? arguments : null,
+          country: arguments is String ? arguments : null,
+        ),
+      );
+    }
     final Widget screen = switch (settings.name) {
       Routes.login => const LoginScreen(),
       Routes.countryDetail => CountryDetailScreen(
         country: arguments as Country,
-      ),
-      Routes.tripForm => TripFormScreen(
-        trip: arguments is Trip ? arguments : null,
-        country: arguments is String ? arguments : null,
       ),
       Routes.about => const AboutScreen(),
       _ => const HomeScreen(),
@@ -45,6 +50,7 @@ class TripPlannerApp extends StatelessWidget {
       ),
       themeMode: darkMode ? ThemeMode.dark : ThemeMode.light,
       initialRoute: initialRoute,
+      onGenerateInitialRoutes: (name) => [_route(RouteSettings(name: name))],
       onGenerateRoute: _route,
     );
   }

@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "trip_planner (real APIs)",
+      "request": "launch",
+      "type": "dart",
+      "args": ["--dart-define-from-file=env/keys.json"]
+    },
+    {
+      "name": "trip_planner (fakes, offline)",
+      "request": "launch",
+      "type": "dart",
+      "args": ["--dart-define=USE_FAKES=true"]
+    }
+  ]
+}

@@ -1,49 +1,37 @@
-# Trip Planner
+# Trip Planner — a Flutter REST client
 
-A travel planner. You browse countries from REST Countries, open one to see its flag, capital and map link, and add it to your trips. Your trips (dates, budget, notes and a rating) are stored on a MockAPI backend, and you can create, edit and delete them.
+A travel planner for people who want to browse countries and keep their trips (dates, budget, notes, rating) in one place.
 
-| Countries | My trips |
+| ![list](docs/screenshots/catalogue.png) | ![offline](docs/screenshots/offline.png) |
 |---|---|
-| ![Countries](docs/screenshots/catalogue.png) | ![My trips](docs/screenshots/trips.png) |
 
-## Run
+## Run it
 
-```sh
-# offline, against the Fake… repositories (the defence setup)
-flutter run --dart-define=USE_FAKES=true
-
-# against the real APIs (env/keys.json is gitignored and holds COUNTRIES_KEY)
-flutter run --dart-define-from-file=env/keys.json
-
-# release
-flutter build apk --release --split-per-abi --obfuscate --split-debug-info=symbols/1.0.2 \
-  --dart-define-from-file=env/prod.json --dart-define-from-file=env/keys.json
-
-flutter test
-tool/check_layers.sh
+```
+flutter pub get
+flutter run --dart-define=USE_FAKES=true   # no network needed
+flutter run --dart-define-from-file=env/prod.json --dart-define-from-file=env/keys.json
 ```
 
-## Architecture
+Release APK (arm64): see **Releases** → v1.0.2 — install on any Android phone.
 
-1. `lib/core/api`: one `ApiClient` that owns the wire (`Uri.https`, a 10 s timeout, the Bearer header, status mapping and decoding into a sealed `ApiException`).
-2. `lib/features/<catalogue|trips|account>`: each has its models, an abstract repository with an `Http…` and a `Fake…` implementation, one `ChangeNotifier`, and its screens.
-3. The screens `watch` their notifier and show loading, error with Retry, empty, or data through the shared views in `lib/core/widgets`.
-4. Storage: the token is in `flutter_secure_storage`, settings in `shared_preferences`, and the catalogue cache and profile photo in the documents directory.
-5. `main.dart` is the composition root. It is the only place that picks `Http…` or `Fake…` (through `USE_FAKES`), and `Env` is the only reader of `--dart-define`.
+## Architecture (five lines)
 
-## Tests
-
-35 tests, all offline, about 7 s: `flutter test` → `00:07 +35: All tests passed!`
+- `lib/features/<catalogue|trips|account>/` — screens, ChangeNotifier, repository, per feature
+- `lib/core/api/` — ApiClient: Uri.https, 10 s timeout, sealed ApiException
+- repositories behind interfaces; fakes for tests and demo mode
+- storage: shared_preferences (settings), secure storage (token), file cache
+- `flutter test`: 35 tests — models, error mapping, notifiers, widget tests
 
 ## Team
 
-| Area | Owner |
-|---|---|
-| core (api, storage, widgets, app, env) | Daniyar Munsyzbayev |
-| features/catalogue | Daniyar Munsyzbayev |
-| features/trips | Daniyar Munsyzbayev |
-| features/account | Daniyar Munsyzbayev |
-| test/, release | Daniyar Munsyzbayev |
+| Area | Owner | Reviewer |
+|---|---|---|
+| core (api, storage, widgets, app, env) | Daniyar Munsyzbayev | — |
+| features/catalogue | Daniyar Munsyzbayev | — |
+| features/trips | Daniyar Munsyzbayev | — |
+| features/account | Daniyar Munsyzbayev | — |
+| test/, release | Daniyar Munsyzbayev | — |
 
 Solo project; see [TEAM.md](TEAM.md).
 
@@ -85,4 +73,4 @@ Formatted 56 files (0 changed) in 0.20 seconds.
 - [x] 11. Main manifest has only INTERNET and CAMERA; iOS has `NSCameraUsageDescription`.
 - [x] 12. Every package has a verdict in [docs/packages.md](docs/packages.md), and `pubspec.lock` is committed.
 - [ ] 13. Release APK installed from the file on a real phone over mobile data.
-- [ ] 14. GitHub Releases v1.0.0, v1.0.1 and v1.0.2 with the arm64 APK attached, matching [CHANGELOG.md](CHANGELOG.md).
+- [x] 14. GitHub Releases v1.0.0, v1.0.1 and v1.0.2 with the arm64 APK attached, matching [CHANGELOG.md](CHANGELOG.md).
